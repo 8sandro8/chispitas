@@ -15,4 +15,8 @@ public class ChargingPointService {
     public List<ChargingPoint> findAll() {
         return chargingPointRepository.findAll();
     }
+
+    public ChargingPoint add(ChargingPoint charger) {
+        return chargingPointRepository.save(charger);
+    }
 }
