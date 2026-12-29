@@ -1,0 +1,18 @@
+package com.chispitas.chispitas.service;
+
+import com.chispitas.chispitas.domain.ChargingPoint;
+import com.chispitas.chispitas.repository.ChargingPointRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+@Service
+
+public class ChargingPointService {
+    @Autowired
+    private ChargingPointRepository chargingPointRepository;
+
+    public List<ChargingPoint> findAll() {
+        return chargingPointRepository.findAll();
+    }
+}
