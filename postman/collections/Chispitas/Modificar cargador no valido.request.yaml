@@ -1,0 +1,17 @@
+$kind: http-request
+description: ""
+url: localhost:8080/chargers/1
+method: PUT
+body:
+  type: json
+  content: |-
+    {
+    "chargerType": "",
+    "lastInspection": "2026-11-10",
+    "chargerAvailable": true,
+    "chargerPower": -5,
+    "chargerCompany": "Iberdrola",
+    "price": 0.45,
+    "numberPoints": 4
+    }
+order: 10000
