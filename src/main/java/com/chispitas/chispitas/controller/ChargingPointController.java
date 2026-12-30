@@ -36,4 +36,9 @@ public class ChargingPointController {
     public ResponseEntity<String> handleChargingPointNotFoundException(ChargingPointNotFoundException e) {
         return new ResponseEntity<>("Punto de carga no encontrado", HttpStatus.NOT_FOUND);
     }
+
+    @PutMapping("/chargers/{id}")
+    public ResponseEntity<ChargingPoint> updateChargingPoint(@PathVariable long id, @RequestBody ChargingPoint chargingPoint) throws ChargingPointNotFoundException {
+        return new ResponseEntity<>(chargingPointService.update(id, chargingPoint), HttpStatus.OK);
+    }
 }

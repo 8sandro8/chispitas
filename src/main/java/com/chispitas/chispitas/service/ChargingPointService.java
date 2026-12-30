@@ -26,4 +26,11 @@ public class ChargingPointService {
         return chargingPointRepository.findById(id)
                 .orElseThrow(() -> new ChargingPointNotFoundException());
     }
+
+    public ChargingPoint update(long id, ChargingPoint chargingPoint) throws ChargingPointNotFoundException {
+        findById(id);
+        chargingPoint.setId(id);
+        return chargingPointRepository.save(chargingPoint);
+    }
+
 }
