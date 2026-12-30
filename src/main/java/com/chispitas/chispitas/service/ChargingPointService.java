@@ -33,4 +33,8 @@ public class ChargingPointService {
         return chargingPointRepository.save(chargingPoint);
     }
 
+    public void delete(long id) throws ChargingPointNotFoundException {
+        ChargingPoint chargingPoint = findById(id);
+        chargingPointRepository.delete(chargingPoint);
+    }
 }

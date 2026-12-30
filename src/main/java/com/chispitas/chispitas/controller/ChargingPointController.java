@@ -41,4 +41,10 @@ public class ChargingPointController {
     public ResponseEntity<ChargingPoint> updateChargingPoint(@PathVariable long id, @RequestBody ChargingPoint chargingPoint) throws ChargingPointNotFoundException {
         return new ResponseEntity<>(chargingPointService.update(id, chargingPoint), HttpStatus.OK);
     }
+
+    @DeleteMapping("/chargers/{id}")
+    public ResponseEntity<Void> deleteChargingPoint(@PathVariable long id) throws ChargingPointNotFoundException {
+        chargingPointService.delete(id);
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
 }
