@@ -8,9 +8,11 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.util.List;
 
@@ -41,6 +43,14 @@ public class ChargingPointController {
         return new ResponseEntity<>("Punto de carga no encontrado", HttpStatus.NOT_FOUND);
     }
 
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorDTO> handleException(Exception e) {
+        ErrorDTO errorDTO = new ErrorDTO();
+        errorDTO.setErrorCode(500);
+        errorDTO.setErrorMessage("Error interno del servidor");
+        return new ResponseEntity<>(errorDTO, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorDTO> handleBadError(MethodArgumentNotValidException ex) {
         ErrorDTO dto = new ErrorDTO();
@@ -53,6 +63,22 @@ public class ChargingPointController {
         });
 
         return new ResponseEntity<>(dto, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ErrorDTO> handleHttpMessageNotReadableException(HttpMessageNotReadableException e) {
+        ErrorDTO errorJson = new ErrorDTO();
+        errorJson.setErrorCode(400);
+        errorJson.setErrorMessage("Error cargador no válido");
+        return new ResponseEntity<>(errorJson, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErrorDTO> handleMethodArgumentTypeMismatchException(MethodArgumentTypeMismatchException e) {
+        ErrorDTO errorABC = new ErrorDTO();
+        errorABC.setErrorCode(400);
+        errorABC.setErrorMessage("Error cargador no válido");
+        return new ResponseEntity<>(errorABC, HttpStatus.BAD_REQUEST);
     }
 
     @PutMapping("/chargers/{id}")

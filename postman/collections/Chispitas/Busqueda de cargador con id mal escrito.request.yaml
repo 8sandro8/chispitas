@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: localhost:8080/chargers/abc
+method: GET
+order: 11000

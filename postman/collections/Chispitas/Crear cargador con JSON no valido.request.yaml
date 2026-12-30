@@ -1,0 +1,19 @@
+$kind: http-request
+description: ""
+url: localhost:8080/chargers
+method: POST
+body:
+  type: json
+  content: |-
+    {
+    "chargerType": "CCS",
+    "lastInspection": "2026-11-10",
+    "chargerAvailable": true,
+    "chargerPower": 50,
+    "chargerCompany": "Iberdrola",
+    "price": 0.60,
+    "numberPoints": 4
+    "latitude": 41.673870,
+    "longitude": -0.877393
+    }
+order: 1076
