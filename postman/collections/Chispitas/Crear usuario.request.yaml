@@ -1,0 +1,18 @@
+$kind: http-request
+description: ""
+url: localhost:8080/users
+method: POST
+body:
+  type: json
+  content: |-
+    {
+    "username" : "Sandrito",
+    "password" : "1234",
+    "email" : "Sandrito@mail.com",
+    "name" : "Sandro",
+    "registerDate" : "2026-12-31",
+    "active" : true,
+    "maxDistanceKm" : 50,
+    "minPlugs" : 2
+    }
+order: 13000
