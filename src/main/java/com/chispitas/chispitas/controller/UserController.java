@@ -43,6 +43,12 @@ public class UserController {
         return ResponseEntity.ok(newUser);
     }
 
+    @DeleteMapping("/users/{id}")
+    public ResponseEntity<?> deleteUser(@PathVariable long id) throws UserNotFoundException {
+        userService.deleteUserById(id);
+        return ResponseEntity.noContent().build();
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorDTO> handleException(Exception e) {
         ErrorDTO errorDTO = new ErrorDTO();

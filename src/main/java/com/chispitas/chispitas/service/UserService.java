@@ -35,4 +35,10 @@ public class UserService {
         return userRepository.save(newUser);
     }
 
+    public void deleteUserById(long userId) throws UserNotFoundException {
+        User user = userRepository.findById(userId)
+                .orElseThrow(UserNotFoundException::new);
+        userRepository.delete(user);
+    }
+
 }
