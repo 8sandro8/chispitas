@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: localhost:8080/users/abc
+method: GET
+order: 14611

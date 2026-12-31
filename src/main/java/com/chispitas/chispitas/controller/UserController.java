@@ -12,6 +12,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import java.util.List;
 
@@ -86,5 +87,13 @@ public class UserController {
         errorDTO.setErrorCode(404);
         errorDTO.setErrorMessage("Este usuario no existe");
         return new ResponseEntity<>(errorDTO, HttpStatus.NOT_FOUND);
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErrorDTO> handleMethodArgumentTypeMismatchException(MethodArgumentTypeMismatchException e) {
+        ErrorDTO errorABC = new ErrorDTO();
+        errorABC.setErrorCode(400);
+        errorABC.setErrorMessage("Error usuario no válido");
+        return new ResponseEntity<>(errorABC, HttpStatus.BAD_REQUEST);
     }
 }
