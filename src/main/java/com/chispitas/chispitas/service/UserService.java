@@ -1,6 +1,7 @@
 package com.chispitas.chispitas.service;
 
 import com.chispitas.chispitas.domain.User;
+import com.chispitas.chispitas.exception.UserNotFoundException;
 import com.chispitas.chispitas.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -20,5 +21,10 @@ public class UserService {
 
     public User addUser(User user) {
         return userRepository.save(user);
+    }
+
+    public User findById(long id) throws UserNotFoundException {
+        return userRepository.findById(id)
+                .orElseThrow(() -> new UserNotFoundException("Usuario no encontrado"));
     }
 }

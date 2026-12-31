@@ -1,14 +1,16 @@
 package com.chispitas.chispitas.controller;
 
 import com.chispitas.chispitas.domain.User;
+import com.chispitas.chispitas.exception.ErrorDTO;
+import com.chispitas.chispitas.exception.UserNotFoundException;
 import com.chispitas.chispitas.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -28,5 +30,48 @@ public class UserController {
     @PostMapping("/users")
     public ResponseEntity<User> addUser(@RequestBody User user) {
         return new ResponseEntity<>(userService.addUser(user), HttpStatus.CREATED);
+    }
+
+    @GetMapping("/users/{id}")
+    public User getUser(@PathVariable long id) throws UserNotFoundException {
+        return userService.findById(id);
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorDTO> handleException(Exception e) {
+        ErrorDTO errorDTO = new ErrorDTO();
+        errorDTO.setErrorCode(500);
+        errorDTO.setErrorMessage("Error interno del servidor");
+        return new ResponseEntity<>(errorDTO, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ErrorDTO> handleBadError(MethodArgumentNotValidException ex) {
+        ErrorDTO dto = new ErrorDTO();
+        dto.setErrorCode(400);
+        dto.setErrorMessage("Usuario no válido");
+
+        ex.getBindingResult().getAllErrors().forEach(error ->{
+            FieldError fieldError = (FieldError) error;
+            dto.getErrors().put(fieldError.getField(), fieldError.getDefaultMessage());
+        });
+
+        return new ResponseEntity<>(dto, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ErrorDTO> handleHttpMessageNotReadableException(HttpMessageNotReadableException e) {
+        ErrorDTO errorJson = new ErrorDTO();
+        errorJson.setErrorCode(400);
+        errorJson.setErrorMessage("Error usuario no válido");
+        return new ResponseEntity<>(errorJson, HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(UserNotFoundException.class)
+    public ResponseEntity<ErrorDTO> handleUserNotFoundException(UserNotFoundException e) {
+        ErrorDTO errorDTO = new ErrorDTO();
+        errorDTO.setErrorCode(404);
+        errorDTO.setErrorMessage("Este usuario no existe");
+        return new ResponseEntity<>(errorDTO, HttpStatus.NOT_FOUND);
     }
 }
