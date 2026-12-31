@@ -4,6 +4,7 @@ import com.chispitas.chispitas.domain.User;
 import com.chispitas.chispitas.exception.ErrorDTO;
 import com.chispitas.chispitas.exception.UserNotFoundException;
 import com.chispitas.chispitas.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -28,7 +29,7 @@ public class UserController {
     }
 
     @PostMapping("/users")
-    public ResponseEntity<User> addUser(@RequestBody User user) {
+    public ResponseEntity<User> addUser(@Valid @RequestBody User user) {
         return new ResponseEntity<>(userService.addUser(user), HttpStatus.CREATED);
     }
 
@@ -38,7 +39,7 @@ public class UserController {
     }
 
     @PutMapping("/users/{id}")
-    public ResponseEntity<User> modifyUser(@PathVariable long id, @RequestBody User user) throws UserNotFoundException {
+    public ResponseEntity<User> modifyUser(@PathVariable long id, @Valid @RequestBody User user) throws UserNotFoundException {
         User newUser = userService.modifyUser(id, user);
         return ResponseEntity.ok(newUser);
     }

@@ -1,6 +1,9 @@
 package com.chispitas.chispitas.domain;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -19,12 +22,16 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank
     @Column(name = "username")
     private String username;
 
+    @NotBlank
     @Column
     private String password;
 
+    @NotBlank
+    @Email
     @Column
     private String email;
 
