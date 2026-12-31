@@ -8,11 +8,11 @@ body:
     {
     "chargerType": "CCS",
     "lastInspection": "2026-11-10",
-    "chargerAvailable": true,
-    "chargerPower": 50,
+    "available": true,
+    "powerKw": 50,
     "chargerCompany": "Iberdrola",
-    "price": 0.60,
-    "numberPoints": 4
+    "pricePerKwh": 0.60,
+    "numberOfPlugs": 4
     "latitude": 41.673870,
     "longitude": -0.877393
     }
