@@ -37,6 +37,12 @@ public class UserController {
         return userService.findById(id);
     }
 
+    @PutMapping("/users/{id}")
+    public ResponseEntity<User> modifyUser(@PathVariable long id, @RequestBody User user) throws UserNotFoundException {
+        User newUser = userService.modifyUser(id, user);
+        return ResponseEntity.ok(newUser);
+    }
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorDTO> handleException(Exception e) {
         ErrorDTO errorDTO = new ErrorDTO();

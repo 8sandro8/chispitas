@@ -27,4 +27,12 @@ public class UserService {
         return userRepository.findById(id)
                 .orElseThrow(() -> new UserNotFoundException("Usuario no encontrado"));
     }
+
+    public User modifyUser(long id, User newUser) throws UserNotFoundException {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new UserNotFoundException("Usuario no encontrado"));
+        newUser.setId(user.getId());
+        return userRepository.save(newUser);
+    }
+
 }
