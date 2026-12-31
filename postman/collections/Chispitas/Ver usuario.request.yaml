@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: localhost:8080/users/22
+method: GET
+order: 14000

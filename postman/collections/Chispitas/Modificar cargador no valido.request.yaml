@@ -8,10 +8,10 @@ body:
     {
     "chargerType": "",
     "lastInspection": "2026-11-10",
-    "chargerAvailable": true,
-    "chargerPower": -5,
+    "available": true,
+    "powerKw": -5,
     "chargerCompany": "Iberdrola",
-    "price": 0.45,
-    "numberPoints": 4
+    "pricePerKwh": 0.45,
+    "numberOfPlugs": 4
     }
 order: 10000

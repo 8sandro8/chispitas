@@ -13,7 +13,7 @@ import java.time.LocalDate;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-@Entity(name = "charger")
+@Entity
 @Table(name = "chargers")
 
 
@@ -30,21 +30,21 @@ public class ChargingPoint {
     @Column(name = "last_inspection")
     private LocalDate lastInspection;
 
-    @Column(name = "charger_available")
-    private Boolean chargerAvailable;
+    @Column(name = "available")
+    private Boolean available;
 
     @Min(0)
-    @Column(name = "charger_power")
-    private Float chargerPower;
+    @Column(name = "power_kw")
+    private Float powerKw;
 
     @Column(name = "charger_company")
     private String chargerCompany;
 
-    @Column(name = "price")
-    private Float price;
+    @Column(name = "price_per_kwh")
+    private Float pricePerKwh;
 
-    @Column(name = "number_of_points")
-    private Integer numberPoints;
+    @Column(name = "number_of_plugs")
+    private Integer numberOfPlugs;
 
     @NotNull
     @Column(name = "latitude")

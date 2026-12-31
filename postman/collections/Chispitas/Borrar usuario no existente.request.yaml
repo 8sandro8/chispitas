@@ -1,0 +1,5 @@
+$kind: http-request
+description: ""
+url: localhost:8080/users/99
+method: DELETE
+order: 14879
