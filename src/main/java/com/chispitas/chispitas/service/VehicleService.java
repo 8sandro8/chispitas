@@ -1,6 +1,7 @@
 package com.chispitas.chispitas.service;
 
 import com.chispitas.chispitas.domain.Vehicle;
+import com.chispitas.chispitas.exception.VehicleNotFoundException;
 import com.chispitas.chispitas.repository.VehicleRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -19,5 +20,10 @@ public class VehicleService {
 
     public Vehicle addVehicle(Vehicle vehicle) {
         return vehicleRepository.save(vehicle);
+    }
+
+    public Vehicle findById(long id) throws VehicleNotFoundException {
+        return vehicleRepository.findById(id)
+                .orElseThrow(() -> new VehicleNotFoundException("Vehículo no encontrado"));
     }
 }
