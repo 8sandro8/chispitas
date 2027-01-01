@@ -26,4 +26,11 @@ public class VehicleService {
         return vehicleRepository.findById(id)
                 .orElseThrow(() -> new VehicleNotFoundException("Vehículo no encontrado"));
     }
+
+    public Vehicle modifyVehicle(long id, Vehicle newVehicle) throws VehicleNotFoundException {
+        Vehicle vehicle = vehicleRepository.findById(id)
+                .orElseThrow(() -> new VehicleNotFoundException("Vehiculo no encontrado"));
+        newVehicle.setId(vehicle.getId());
+        return vehicleRepository.save(newVehicle);
+    }
 }

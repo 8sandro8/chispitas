@@ -33,6 +33,12 @@ public class VehicleController {
         return vehicleService.findById(id);
     }
 
+    @PutMapping("/vehicles/{id}")
+    public ResponseEntity<Vehicle> modifyVehicle(@PathVariable long id, @RequestBody Vehicle vehicle) throws VehicleNotFoundException {
+        Vehicle newVehicle = vehicleService.modifyVehicle(id, vehicle);
+        return ResponseEntity.ok(newVehicle);
+    }
+
     @ExceptionHandler(VehicleNotFoundException.class)
     public ResponseEntity<ErrorDTO> handleVehicleNotFoundException(VehicleNotFoundException e) {
         ErrorDTO errorDTO = new ErrorDTO();
