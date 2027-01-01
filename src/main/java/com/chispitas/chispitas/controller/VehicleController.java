@@ -2,6 +2,7 @@ package com.chispitas.chispitas.controller;
 
 import com.chispitas.chispitas.domain.Vehicle;
 import com.chispitas.chispitas.exception.ErrorDTO;
+import com.chispitas.chispitas.exception.UserNotFoundException;
 import com.chispitas.chispitas.exception.VehicleNotFoundException;
 import com.chispitas.chispitas.service.VehicleService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,6 +38,12 @@ public class VehicleController {
     public ResponseEntity<Vehicle> modifyVehicle(@PathVariable long id, @RequestBody Vehicle vehicle) throws VehicleNotFoundException {
         Vehicle newVehicle = vehicleService.modifyVehicle(id, vehicle);
         return ResponseEntity.ok(newVehicle);
+    }
+
+    @DeleteMapping("/vehicles/{id}")
+    public ResponseEntity<?> deleteVehicle(@PathVariable long id) throws VehicleNotFoundException {
+        vehicleService.deleteVehicleById(id);
+        return ResponseEntity.noContent().build();
     }
 
     @ExceptionHandler(VehicleNotFoundException.class)

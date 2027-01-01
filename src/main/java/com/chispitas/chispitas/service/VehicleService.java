@@ -33,4 +33,10 @@ public class VehicleService {
         newVehicle.setId(vehicle.getId());
         return vehicleRepository.save(newVehicle);
     }
+
+    public void deleteVehicleById(long vehicleId) throws VehicleNotFoundException {
+        Vehicle vehicle = vehicleRepository.findById(vehicleId)
+                .orElseThrow(VehicleNotFoundException::new);
+        vehicleRepository.delete(vehicle);
+    }
 }
