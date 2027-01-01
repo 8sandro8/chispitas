@@ -1,0 +1,18 @@
+$kind: http-request
+description: ""
+url: localhost:8080/vehicles
+method: POST
+body:
+  type: json
+  content: |-
+    {
+    "plate" : "0000AAA",
+    "brand" : "BYD",
+    "model" : "ATTO 3",
+    "batteryCapacity" : 60,
+    "rangeKm" : 420,
+    "purchaseDate" : "2025-07-11",
+    "maxPowerKw" : 110
+    "mainVehicle" : true
+    }
+order: 20032
